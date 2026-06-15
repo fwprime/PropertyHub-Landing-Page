@@ -1,888 +1,922 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Property Hub — Luxury Real Estate & Premium Homes</title>
-<meta name="description" content="Property Hub helps you discover luxury homes, villas, and premium apartments in prime locations with expert agents and verified listings." />
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-<style>
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: 'Inter', system-ui, sans-serif;
-    color: #1E293B;
-    background: #F8FAFC;
-  }
-  h1,h2,h3,h4,h5 { font-family: 'Poppins', sans-serif; margin:0; color: #0F172A; letter-spacing: -0.02em; }
-  p { margin: 0; line-height: 1.7; color: #64748B; }
-  a { color: inherit; text-decoration: none; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Hub — Luxury Real Estate &amp; Premium Homes</title>
+  <meta name="description" content="Property Hub helps you discover luxury homes, villas, and premium apartments in prime locations with expert agents and verified listings." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F172A;
+      --blue: #2563EB;
+      --gold: #F59E0B;
+      --bg: #F8FAFC;
+      --text: #1E293B;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; color: var(--navy); letter-spacing: -0.02em; }
+    p { line-height: 1.7; color: var(--muted); }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
 
-  .ph-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .ph-container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
 
-  /* NAV */
-  .ph-nav { position: fixed; top:0; left:0; right:0; z-index:100; transition: all .3s ease; padding: 18px 0; }
-  .ph-nav-scrolled { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(15,23,42,.08); padding: 10px 0; }
-  .ph-nav-inner { display:flex; align-items:center; justify-content:space-between; gap: 24px; }
-  .ph-logo { display:flex; align-items:center; gap:10px; font-family:'Poppins'; font-weight:700; color: #FFFFFF; font-size: 15px; letter-spacing: .12em; }
-  .ph-nav-scrolled .ph-logo { color: #0F172A; }
-  .ph-logo b { color: #F59E0B; }
-  .ph-logo-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #F59E0B, #fbbf24); display:grid; place-items:center; color: #0F172A; font-weight: 800; font-size: 14px; box-shadow: 0 8px 20px rgba(245,158,11,.35); }
-  .ph-links { display:flex; gap: 32px; }
-  .ph-link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.85); position:relative; padding: 6px 0; transition: color .2s; }
-  .ph-nav-scrolled .ph-link { color: #1E293B; }
-  .ph-link::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background: #F59E0B; transition: width .3s; }
-  .ph-link:hover::after, .ph-link.ph-active::after { width: 100%; }
-  .ph-link:hover, .ph-link.ph-active { color: #F59E0B !important; }
-  .ph-cta { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all .25s ease; border: none; font-family:'Inter'; white-space: nowrap; }
-  .ph-cta-sm { padding: 11px 20px; font-size: 13px; }
-  .ph-cta-gold { background: linear-gradient(135deg, #F59E0B, #fbbf24); color: #0F172A; box-shadow: 0 10px 30px rgba(245,158,11,.35); }
-  .ph-cta-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245,158,11,.5); }
-  .ph-cta-ghost { background: rgba(255,255,255,.1); color: #FFFFFF; border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(10px); }
-  .ph-cta-ghost:hover { background: rgba(255,255,255,.2); }
-  .ph-cta-ghost-light { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.4); }
-  .ph-cta-ghost-light:hover { background: rgba(255,255,255,.1); }
-  .ph-burger { display:none; background:none; border:none; flex-direction:column; gap:5px; cursor:pointer; padding: 8px; }
-  .ph-burger span { display:block; width:24px; height:2px; background: #FFFFFF; transition: all .3s; }
-  .ph-nav-scrolled .ph-burger span { background: #0F172A; }
-  .ph-mobile { display:none; }
+    /* NAV */
+    .ph-nav { position: fixed; top:0; left:0; right:0; z-index:100; transition: all .3s ease; padding: 18px 0; }
+    .ph-nav-scrolled { background: rgba(255,255,255,0.85); backdrop-filter: blur(20px); box-shadow: 0 4px 30px rgba(15,23,42,.08); padding: 10px 0; }
+    .ph-nav-inner { display:flex; align-items:center; justify-content:space-between; gap: 24px; }
+    .ph-logo { display:flex; align-items:center; gap:10px; font-family:'Poppins'; font-weight:700; color: var(--white); font-size: 15px; letter-spacing: .12em; }
+    .ph-nav-scrolled .ph-logo { color: var(--navy); }
+    .ph-logo b { color: var(--gold); }
+    .ph-logo-mark { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, var(--gold), #fbbf24); display:grid; place-items:center; color: var(--navy); font-weight: 800; font-size: 14px; box-shadow: 0 8px 20px rgba(245,158,11,.35); }
+    .ph-links { display:flex; gap: 32px; }
+    .ph-link { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.85); position:relative; padding: 6px 0; transition: color .2s; }
+    .ph-nav-scrolled .ph-link { color: var(--text); }
+    .ph-link::after { content:""; position:absolute; left:0; bottom:0; width:0; height:2px; background: var(--gold); transition: width .3s; }
+    .ph-link:hover::after, .ph-link.ph-active::after { width: 100%; }
+    .ph-link:hover, .ph-link.ph-active { color: var(--gold) !important; }
+    .ph-cta { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding: 14px 26px; border-radius: 999px; font-weight: 600; font-size: 14px; cursor: pointer; transition: all .25s ease; border: none; font-family:'Inter'; white-space: nowrap; }
+    .ph-cta-sm { padding: 11px 20px; font-size: 13px; }
+    .ph-cta-gold { background: linear-gradient(135deg, var(--gold), #fbbf24); color: var(--navy); box-shadow: 0 10px 30px rgba(245,158,11,.35); }
+    .ph-cta-gold:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(245,158,11,.5); }
+    .ph-cta-ghost { background: rgba(255,255,255,.1); color: var(--white); border: 1px solid rgba(255,255,255,.3); backdrop-filter: blur(10px); }
+    .ph-cta-ghost:hover { background: rgba(255,255,255,.2); }
+    .ph-cta-ghost-light { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,.4); }
+    .ph-cta-ghost-light:hover { background: rgba(255,255,255,.1); }
+    .ph-burger { display:none; background:none; border:none; flex-direction:column; gap:5px; cursor:pointer; padding: 8px; }
+    .ph-burger span { display:block; width:24px; height:2px; background: var(--white); transition: all .3s; }
+    .ph-nav-scrolled .ph-burger span { background: var(--navy); }
+    .ph-mobile { display:none; }
 
-  /* HERO */
-  .ph-hero { position: relative; min-height: 100vh; padding: 140px 0 60px; overflow: hidden; }
-  .ph-hero-bg { position:absolute; inset:0; background-size: cover; background-position: center; transform: scale(1.05); animation: phZoom 20s ease-in-out infinite alternate; }
-  @keyframes phZoom { to { transform: scale(1.15); } }
-  .ph-hero-overlay { position:absolute; inset:0; background: linear-gradient(135deg, rgba(15,23,42,.92) 0%, rgba(15,23,42,.7) 50%, rgba(37,99,235,.45) 100%); }
-  .ph-float { position:absolute; border-radius:50%; pointer-events:none; filter: blur(40px); opacity:.4; }
-  .ph-float-1 { width: 300px; height:300px; background: #F59E0B; top: 10%; right: 5%; animation: phFloat 12s ease-in-out infinite; }
-  .ph-float-2 { width: 400px; height:400px; background: #2563EB; bottom: 10%; left: -10%; animation: phFloat 15s ease-in-out infinite reverse; }
-  .ph-float-3 { width: 200px; height:200px; background: #F59E0B; top: 60%; right: 30%; animation: phFloat 10s ease-in-out infinite; }
-  @keyframes phFloat { 50% { transform: translate(40px,-30px) scale(1.1); } }
+    /* HERO */
+    .ph-hero { position: relative; min-height: 100vh; padding: 140px 0 60px; overflow: hidden; }
+    .ph-hero-bg { position:absolute; inset:0; background-size: cover; background-position: center; transform: scale(1.05); animation: phZoom 20s ease-in-out infinite alternate; }
+    @keyframes phZoom { to { transform: scale(1.15); } }
+    .ph-hero-overlay { position:absolute; inset:0; background: linear-gradient(135deg, rgba(15,23,42,.92) 0%, rgba(15,23,42,.7) 50%, rgba(37,99,235,.45) 100%); }
+    .ph-float { position:absolute; border-radius:50%; pointer-events:none; filter: blur(40px); opacity:.4; }
+    .ph-float-1 { width: 300px; height:300px; background: var(--gold); top: 10%; right: 5%; animation: phFloat 12s ease-in-out infinite; }
+    .ph-float-2 { width: 400px; height:400px; background: var(--blue); bottom: 10%; left: -10%; animation: phFloat 15s ease-in-out infinite reverse; }
+    .ph-float-3 { width: 200px; height:200px; background: var(--gold); top: 60%; right: 30%; animation: phFloat 10s ease-in-out infinite; }
+    @keyframes phFloat { 50% { transform: translate(40px,-30px) scale(1.1); } }
 
-  .ph-hero-grid { position: relative; display:grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items:center; padding-bottom: 60px; }
-  .ph-hero-text { color: #FFFFFF; }
-  .ph-eyebrow { display:inline-block; padding: 8px 16px; background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3); color: #F59E0B; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 24px; }
-  .ph-h1 { font-size: clamp(36px, 5.5vw, 68px); line-height: 1.05; color: #FFFFFF; font-weight: 800; margin-bottom: 24px; }
-  .ph-grad { background: linear-gradient(135deg, #F59E0B, #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .ph-sub { font-size: 18px; color: rgba(255,255,255,.8); max-width: 540px; margin-bottom: 36px; }
-  .ph-hero-ctas { display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
-  .ph-trust { display:flex; gap: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.15); }
-  .ph-trust div b { display:block; font-family:'Poppins'; font-size: 36px; font-weight: 700; color: #FFFFFF; }
-  .ph-trust div span { color: rgba(255,255,255,.7); font-size: 13px; }
+    .ph-hero-grid { position: relative; display:grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items:center; padding-bottom: 60px; }
+    .ph-hero-text { color: var(--white); }
+    .ph-eyebrow { display:inline-block; padding: 8px 16px; background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3); color: var(--gold); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 24px; }
+    .ph-h1 { font-size: clamp(36px, 5.5vw, 68px); line-height: 1.05; color: var(--white); font-weight: 800; margin-bottom: 24px; }
+    .ph-grad { background: linear-gradient(135deg, var(--gold), #fbbf24); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .ph-sub { font-size: 18px; color: rgba(255,255,255,.8); max-width: 540px; margin-bottom: 36px; }
+    .ph-hero-ctas { display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .ph-trust { display:flex; gap: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.15); }
+    .ph-trust div b { display:block; font-family:'Poppins'; font-size: 36px; font-weight: 700; color: var(--white); }
+    .ph-trust div span { color: rgba(255,255,255,.7); font-size: 13px; }
 
-  .ph-hero-card-wrap { position: relative; }
-  .ph-hero-card { background: rgba(255,255,255,.95); backdrop-filter: blur(20px); border-radius: 24px; padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.3); }
-  .ph-hero-img { aspect-ratio: 4/3; border-radius: 16px; background-size: cover; background-position: center; }
-  .ph-hero-badge { position:absolute; top: 28px; left: 28px; background: #FFFFFF; padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; display:flex; align-items:center; gap:6px; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
-  .ph-dot-gold { width: 8px; height: 8px; border-radius: 50%; background: #F59E0B; }
-  .ph-hero-info { padding: 20px 8px 8px; }
-  .ph-hero-info h4 { font-size: 20px; margin-bottom: 4px; }
-  .ph-hero-info p { font-size: 14px; }
-  .ph-hero-price { font-family:'Poppins'; font-weight: 700; color: #2563EB; font-size: 22px; margin-top: 10px; }
-  .ph-glass-chip { position:absolute; padding: 12px 18px; background: rgba(255,255,255,.15); backdrop-filter: blur(20px); border:1px solid rgba(255,255,255,.3); border-radius: 16px; color: #FFFFFF; font-weight:600; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
-  .ph-chip-1 { top: -20px; right: -10px; animation: phFloat2 4s ease-in-out infinite; }
-  .ph-chip-2 { bottom: 30px; left: -30px; animation: phFloat2 5s ease-in-out infinite reverse; }
-  @keyframes phFloat2 { 50% { transform: translateY(-12px); } }
+    .ph-hero-card-wrap { position: relative; }
+    .ph-hero-card { background: rgba(255,255,255,.95); backdrop-filter: blur(20px); border-radius: 24px; padding: 16px; box-shadow: 0 30px 80px rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.3); }
+    .ph-hero-img { aspect-ratio: 4/3; border-radius: 16px; background-size: cover; background-position: center; }
+    .ph-hero-badge { position:absolute; top: 28px; left: 28px; background: var(--white); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; display:flex; align-items:center; gap:6px; box-shadow: 0 8px 20px rgba(0,0,0,.15); }
+    .ph-dot-gold { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+    .ph-hero-info { padding: 20px 8px 8px; }
+    .ph-hero-info h4 { font-size: 20px; margin-bottom: 4px; color: var(--navy); }
+    .ph-hero-info p { font-size: 14px; }
+    .ph-hero-price { font-family:'Poppins'; font-weight: 700; color: var(--blue); font-size: 22px; margin-top: 10px; }
+    .ph-glass-chip { position:absolute; padding: 12px 18px; background: rgba(255,255,255,.15); backdrop-filter: blur(20px); border:1px solid rgba(255,255,255,.3); border-radius: 16px; color: var(--white); font-weight:600; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.2); }
+    .ph-chip-1 { top: -20px; right: -10px; animation: phFloat2 4s ease-in-out infinite; }
+    .ph-chip-2 { bottom: 30px; left: -30px; animation: phFloat2 5s ease-in-out infinite reverse; }
+    @keyframes phFloat2 { 50% { transform: translateY(-12px); } }
 
-  /* SEARCH */
-  .ph-search { position: relative; background: rgba(255,255,255,.95); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.4); border-radius: 20px; padding: 18px; display:grid; grid-template-columns: repeat(4, 1fr) auto; gap: 8px; align-items: end; box-shadow: 0 20px 60px rgba(0,0,0,.2); margin-top: 20px; }
-  .ph-search-field { padding: 8px 16px; border-right: 1px solid #E2E8F0; }
-  .ph-search-field:nth-child(4) { border-right: none; }
-  .ph-search-field label { display:block; font-size: 11px; font-weight: 600; color: #64748B; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
-  .ph-search-field select { width: 100%; border: none; background: transparent; font-size: 15px; font-weight: 500; color: #1E293B; outline: none; cursor: pointer; font-family:'Inter'; }
-  .ph-search-btn { padding: 16px 32px; }
+    /* SECTIONS */
+    .ph-section { padding: 110px 0; }
+    .ph-section-alt { background: var(--white); }
+    .ph-section-dark { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+    .ph-section-dark::before { content:""; position:absolute; top: -20%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(245,158,11,.15), transparent 70%); }
+    .ph-head { text-align:center; max-width: 680px; margin: 0 auto 64px; }
+    .ph-head .ph-eyebrow { background: rgba(37,99,235,.08); border-color: rgba(37,99,235,.2); color: var(--blue); }
+    .ph-head-dark .ph-eyebrow { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.3); color: var(--gold); }
+    .ph-head-dark h2 { color: var(--white); }
+    .ph-head-dark p { color: rgba(255,255,255,.7); }
+    .ph-h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; font-weight: 700; margin-bottom: 18px; }
+    .ph-head p { font-size: 17px; }
 
-  /* SECTIONS */
-  .ph-section { padding: 110px 0; }
-  .ph-section-alt { background: #FFFFFF; }
-  .ph-section-dark { background: #0F172A; color: #FFFFFF; position: relative; overflow: hidden; }
-  .ph-section-dark::before { content:""; position:absolute; top: -20%; right: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(245,158,11,.15), transparent 70%); }
-  .ph-head { text-align:center; max-width: 680px; margin: 0 auto 64px; }
-  .ph-head .ph-eyebrow { background: rgba(37,99,235,.08); border-color: rgba(37,99,235,.2); color: #2563EB; }
-  .ph-head-dark .ph-eyebrow { background: rgba(245,158,11,.15); border-color: rgba(245,158,11,.3); color: #F59E0B; }
-  .ph-head-dark h2 { color: #FFFFFF; }
-  .ph-head-dark p { color: rgba(255,255,255,.7); }
-  .ph-h2 { font-size: clamp(30px, 4vw, 48px); line-height: 1.15; font-weight: 700; margin-bottom: 18px; }
-  .ph-head p { font-size: 17px; }
+    /* PROPERTIES */
+    .ph-prop-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .ph-prop { background: var(--white); border-radius: 20px; overflow:hidden; border: 1px solid var(--line); transition: all .4s ease; cursor:pointer; }
+    .ph-prop:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(15,23,42,.15); border-color: transparent; }
+    .ph-prop-img { position: relative; aspect-ratio: 4/3; background-size: cover; background-position: center; overflow:hidden; transition: transform .6s; }
+    .ph-prop:hover .ph-prop-img { transform: scale(1.08); }
+    .ph-fav { position:absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.95); border:none; cursor:pointer; font-size: 18px; color: var(--muted); transition: all .25s; backdrop-filter: blur(10px); display:grid; place-items:center; }
+    .ph-fav:hover { color: #ef4444; transform: scale(1.1); }
+    .ph-prop-tag { position:absolute; top: 16px; left: 16px; padding: 6px 14px; background: var(--gold); color: var(--navy); border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .ph-prop-body { padding: 22px 24px 26px; }
+    .ph-prop-top { display:flex; justify-content:space-between; align-items: start; gap: 12px; margin-bottom: 8px; }
+    .ph-prop-top h3 { font-size: 20px; }
+    .ph-prop-price { font-family:'Poppins'; font-weight: 700; color: var(--blue); font-size: 18px; white-space: nowrap; }
+    .ph-prop-loc { font-size: 14px; margin-bottom: 18px; }
+    .ph-prop-meta { display:flex; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
-  /* PROPERTIES */
-  .ph-prop-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .ph-prop { background: #FFFFFF; border-radius: 20px; overflow:hidden; border: 1px solid #E2E8F0; transition: all .4s ease; cursor:pointer; }
-  .ph-prop:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(15,23,42,.15); border-color: transparent; }
-  .ph-prop-img { position: relative; aspect-ratio: 4/3; background-size: cover; background-position: center; overflow:hidden; transition: transform .6s; }
-  .ph-prop:hover .ph-prop-img { transform: scale(1.08); }
-  .ph-fav { position:absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.95); border:none; cursor:pointer; font-size: 18px; color: #64748B; transition: all .25s; backdrop-filter: blur(10px); }
-  .ph-fav:hover { color: #ef4444; transform: scale(1.1); }
-  .ph-prop-tag { position:absolute; top: 16px; left: 16px; padding: 6px 14px; background: #F59E0B; color: #0F172A; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-  .ph-prop-body { padding: 22px 24px 26px; }
-  .ph-prop-top { display:flex; justify-content:space-between; align-items: start; gap: 12px; margin-bottom: 8px; }
-  .ph-prop-top h3 { font-size: 20px; }
-  .ph-prop-price { font-family:'Poppins'; font-weight: 700; color: #2563EB; font-size: 18px; white-space: nowrap; }
-  .ph-prop-loc { font-size: 14px; margin-bottom: 18px; }
-  .ph-prop-meta { display:flex; gap: 16px; padding-top: 18px; border-top: 1px solid #E2E8F0; font-size: 13px; color: #64748B; }
+    /* WHY */
+    .ph-why-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .ph-why { padding: 36px 28px; background: var(--bg); border-radius: 20px; border: 1px solid var(--line); transition: all .35s; }
+    .ph-why:hover { transform: translateY(-6px); background: var(--white); box-shadow: 0 20px 50px rgba(15,23,42,.1); border-color: transparent; }
+    .ph-why-icon { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--blue), #1d4ed8); color: var(--white); display:grid; place-items:center; font-size: 22px; margin-bottom: 20px; box-shadow: 0 12px 24px rgba(37,99,235,.3); transition: transform .35s; }
+    .ph-why:hover .ph-why-icon { transform: rotate(-8deg) scale(1.05); }
+    .ph-why h3 { font-size: 18px; margin-bottom: 10px; }
+    .ph-why p { font-size: 14px; }
 
-  /* WHY */
-  .ph-why-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .ph-why { padding: 36px 28px; background: #F8FAFC; border-radius: 20px; border: 1px solid #E2E8F0; transition: all .35s; }
-  .ph-why:hover { transform: translateY(-6px); background: #FFFFFF; box-shadow: 0 20px 50px rgba(15,23,42,.1); border-color: transparent; }
-  .ph-why-icon { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, #2563EB, #1d4ed8); color: #FFFFFF; display:grid; place-items:center; font-size: 22px; margin-bottom: 20px; box-shadow: 0 12px 24px rgba(37,99,235,.3); transition: transform .35s; }
-  .ph-why:hover .ph-why-icon { transform: rotate(-8deg) scale(1.05); }
-  .ph-why h3 { font-size: 18px; margin-bottom: 10px; }
-  .ph-why p { font-size: 14px; }
+    /* ABOUT */
+    .ph-about { display:grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items:center; }
+    .ph-about-img-wrap { position: relative; }
+    .ph-about-img { aspect-ratio: 4/5; border-radius: 24px; background-size: cover; background-position: center; box-shadow: 0 30px 80px rgba(15,23,42,.2); }
+    .ph-about-badge { position:absolute; bottom: -24px; right: -24px; background: var(--gold); padding: 22px 28px; border-radius: 20px; box-shadow: 0 20px 40px rgba(245,158,11,.4); display:flex; align-items:center; gap: 14px; }
+    .ph-about-badge b { font-family:'Poppins'; font-size: 42px; color: var(--navy); }
+    .ph-about-badge span { font-size: 13px; font-weight: 600; color: var(--navy); line-height: 1.3; }
+    .ph-stats { display:grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 40px; padding-top: 36px; border-top: 1px solid var(--line); }
+    .ph-stats div b { font-family:'Poppins'; font-size: 42px; font-weight: 700; color: var(--blue); display:block; }
+    .ph-stats div span { font-size: 14px; color: var(--muted); }
+    .ph-about-text p { font-size: 16px; margin-top: 18px; }
 
-  /* ABOUT */
-  .ph-about { display:grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items:center; }
-  .ph-about-img-wrap { position: relative; }
-  .ph-about-img { aspect-ratio: 4/5; border-radius: 24px; background-size: cover; background-position: center; box-shadow: 0 30px 80px rgba(15,23,42,.2); }
-  .ph-about-badge { position:absolute; bottom: -24px; right: -24px; background: #F59E0B; padding: 22px 28px; border-radius: 20px; box-shadow: 0 20px 40px rgba(245,158,11,.4); display:flex; align-items:center; gap: 14px; }
-  .ph-about-badge b { font-family:'Poppins'; font-size: 42px; color: #0F172A; }
-  .ph-about-badge span { font-size: 13px; font-weight: 600; color: #0F172A; line-height: 1.3; }
-  .ph-stats { display:grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 40px; padding-top: 36px; border-top: 1px solid #E2E8F0; }
-  .ph-stats div b { font-family:'Poppins'; font-size: 42px; font-weight: 700; color: #2563EB; display:block; }
-  .ph-stats div span { font-size: 14px; color: #64748B; }
-  .ph-about-text p { font-size: 16px; margin-top: 18px; }
+    /* SERVICES */
+    .ph-svc-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .ph-svc { background: rgba(255,255,255,.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 36px 30px; transition: all .35s; }
+    .ph-svc:hover { background: rgba(255,255,255,.1); transform: translateY(-6px); border-color: var(--gold); }
+    .ph-svc-icon { width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, var(--gold), #fbbf24); display:grid; place-items:center; font-size: 26px; margin-bottom: 22px; box-shadow: 0 12px 30px rgba(245,158,11,.3); }
+    .ph-svc h3 { color: var(--white); font-size: 20px; margin-bottom: 10px; }
+    .ph-svc p { color: rgba(255,255,255,.7); font-size: 14px; margin-bottom: 18px; }
+    .ph-svc-link { color: var(--gold); font-size: 14px; font-weight: 600; transition: gap .25s; display:inline-flex; gap: 4px; }
+    .ph-svc:hover .ph-svc-link { gap: 10px; }
 
-  /* SERVICES */
-  .ph-svc-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-  .ph-svc { background: rgba(255,255,255,.05); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,.1); border-radius: 20px; padding: 36px 30px; transition: all .35s; }
-  .ph-svc:hover { background: rgba(255,255,255,.1); transform: translateY(-6px); border-color: #F59E0B; }
-  .ph-svc-icon { width: 60px; height: 60px; border-radius: 16px; background: linear-gradient(135deg, #F59E0B, #fbbf24); display:grid; place-items:center; font-size: 26px; margin-bottom: 22px; box-shadow: 0 12px 30px rgba(245,158,11,.3); }
-  .ph-svc h3 { color: #FFFFFF; font-size: 20px; margin-bottom: 10px; }
-  .ph-svc p { color: rgba(255,255,255,.7); font-size: 14px; margin-bottom: 18px; }
-  .ph-svc-link { color: #F59E0B; font-size: 14px; font-weight: 600; transition: gap .25s; display:inline-flex; gap: 4px; }
-  .ph-svc:hover .ph-svc-link { gap: 10px; }
+    /* INVESTMENT */
+    .ph-invest { display:grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items:center; }
+    .ph-invest p { font-size: 16px; margin: 18px 0 30px; }
+    .ph-roi-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 36px; }
+    .ph-roi-grid div { padding: 22px 20px; background: var(--white); border-radius: 16px; border: 1px solid var(--line); }
+    .ph-roi-grid b { font-family:'Poppins'; font-size: 32px; color: var(--blue); display:block; }
+    .ph-roi-grid span { font-size: 12px; color: var(--muted); }
+    .ph-chart { background: var(--white); border-radius: 24px; padding: 32px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(15,23,42,.08); }
+    .ph-chart-head { display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px; }
+    .ph-chart-head h4 { font-size: 18px; }
+    .ph-chart-up { color: #10b981; font-weight: 600; font-size: 14px; background: rgba(16,185,129,.1); padding: 6px 12px; border-radius: 999px; }
+    .ph-bars { display:flex; align-items:flex-end; gap: 10px; height: 220px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+    .ph-bar { flex:1; background: linear-gradient(to top, var(--blue), #60a5fa); border-radius: 8px 8px 0 0; min-height: 8px; animation: phBarRise .8s ease-out backwards; transition: opacity .25s; }
+    .ph-bar:hover { opacity: .8; }
+    .ph-bar:last-child { background: linear-gradient(to top, var(--gold), #fbbf24); }
+    @keyframes phBarRise { from { height: 0 !important; } }
+    .ph-chart-foot { display:flex; justify-content:space-between; margin-top: 14px; font-size: 12px; color: var(--muted); }
 
-  /* INVESTMENT */
-  .ph-invest { display:grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items:center; }
-  .ph-invest p { font-size: 16px; margin: 18px 0 30px; }
-  .ph-roi-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 36px; }
-  .ph-roi-grid div { padding: 22px 20px; background: #FFFFFF; border-radius: 16px; border: 1px solid #E2E8F0; }
-  .ph-roi-grid b { font-family:'Poppins'; font-size: 32px; color: #2563EB; display:block; }
-  .ph-roi-grid span { font-size: 12px; color: #64748B; }
-  .ph-chart { background: #FFFFFF; border-radius: 24px; padding: 32px; border: 1px solid #E2E8F0; box-shadow: 0 20px 60px rgba(15,23,42,.08); }
-  .ph-chart-head { display:flex; justify-content:space-between; align-items:center; margin-bottom: 24px; }
-  .ph-chart-head h4 { font-size: 18px; }
-  .ph-chart-up { color: #10b981; font-weight: 600; font-size: 14px; background: rgba(16,185,129,.1); padding: 6px 12px; border-radius: 999px; }
-  .ph-bars { display:flex; align-items:flex-end; gap: 10px; height: 220px; padding: 16px 0; border-bottom: 1px solid #E2E8F0; }
-  .ph-bar { flex:1; background: linear-gradient(to top, #2563EB, #60a5fa); border-radius: 8px 8px 0 0; min-height: 8px; animation: phBarRise .8s ease-out backwards; transition: opacity .25s; }
-  .ph-bar:hover { opacity: .8; }
-  .ph-bar:last-child { background: linear-gradient(to top, #F59E0B, #fbbf24); }
-  @keyframes phBarRise { from { height: 0 !important; } }
-  .ph-chart-foot { display:flex; justify-content:space-between; margin-top: 14px; font-size: 12px; color: #64748B; }
+    /* SLIDER */
+    .ph-slider { max-width: 820px; margin: 0 auto; background: var(--bg); border-radius: 28px; padding: 56px 48px 40px; position: relative; }
+    .ph-slider-track { min-height: 240px; position: relative; }
+    .ph-slide { position:absolute; inset:0; opacity:0; transform: translateY(20px); transition: all .5s; pointer-events:none; text-align:center; }
+    .ph-slide-active { opacity:1; transform: translateY(0); pointer-events:auto; }
+    .ph-stars { color: var(--gold); font-size: 20px; letter-spacing: 4px; margin-bottom: 20px; }
+    .ph-quote { font-size: 20px; line-height: 1.6; color: var(--text); font-style: italic; max-width: 640px; margin: 0 auto 28px; font-family:'Poppins'; font-weight: 500; }
+    .ph-author { display:flex; align-items:center; gap: 14px; justify-content:center; }
+    .ph-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--blue), var(--gold)); color:var(--white); display:grid; place-items:center; font-weight:700; font-family:'Poppins'; }
+    .ph-author > div:last-child { text-align:left; }
+    .ph-author b { display:block; font-family:'Poppins'; color: var(--navy); }
+    .ph-author span { font-size: 13px; color: var(--muted); }
+    .ph-slider-controls { display:flex; align-items:center; justify-content:center; gap: 24px; margin-top: 32px; }
+    .ph-slider-controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); cursor:pointer; transition: all .25s; font-size: 16px; color: var(--navy); }
+    .ph-slider-controls button:hover { background: var(--gold); border-color: var(--gold); transform: scale(1.05); }
+    .ph-dots { display:flex; gap: 8px; }
+    .ph-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); border:none; cursor:pointer; padding:0; transition: all .25s; }
+    .ph-dot-active { background: var(--gold); width: 28px; border-radius: 4px; }
 
-  /* SLIDER */
-  .ph-slider { max-width: 820px; margin: 0 auto; background: #F8FAFC; border-radius: 28px; padding: 56px 48px 40px; position: relative; }
-  .ph-slider-track { min-height: 240px; position: relative; }
-  .ph-slide { position:absolute; inset:0; opacity:0; transform: translateY(20px); transition: all .5s; pointer-events:none; text-align:center; }
-  .ph-slide-active { opacity:1; transform: translateY(0); pointer-events:auto; }
-  .ph-stars { color: #F59E0B; font-size: 20px; letter-spacing: 4px; margin-bottom: 20px; }
-  .ph-quote { font-size: 20px; line-height: 1.6; color: #1E293B; font-style: italic; max-width: 640px; margin: 0 auto 28px; font-family:'Poppins'; font-weight: 500; }
-  .ph-author { display:flex; align-items:center; gap: 14px; justify-content:center; }
-  .ph-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, #2563EB, #F59E0B); color:#FFFFFF; display:grid; place-items:center; font-weight:700; font-family:'Poppins'; }
-  .ph-author > div:last-child { text-align:left; }
-  .ph-author b { display:block; font-family:'Poppins'; color: #0F172A; }
-  .ph-author span { font-size: 13px; color: #64748B; }
-  .ph-slider-controls { display:flex; align-items:center; justify-content:center; gap: 24px; margin-top: 32px; }
-  .ph-slider-controls button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #E2E8F0; background: #FFFFFF; cursor:pointer; transition: all .25s; font-size: 16px; color: #0F172A; }
-  .ph-slider-controls button:hover { background: #F59E0B; border-color: #F59E0B; transform: scale(1.05); }
-  .ph-dots { display:flex; gap: 8px; }
-  .ph-dot { width: 8px; height: 8px; border-radius: 50%; background: #E2E8F0; border:none; cursor:pointer; padding:0; transition: all .25s; }
-  .ph-dot-active { background: #F59E0B; width: 28px; border-radius: 4px; }
+    /* TEAM */
+    .ph-team-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .ph-team { text-align:center; }
+    .ph-team-photo { position:relative; aspect-ratio: 4/5; border-radius: 20px; background: linear-gradient(135deg, var(--navy), #1e293b); overflow:hidden; margin-bottom: 18px; display:grid; place-items:center; transition: transform .35s; }
+    .ph-team:hover .ph-team-photo { transform: scale(1.03); }
+    .ph-team-photo > span { font-family:'Poppins'; font-size: 56px; font-weight: 700; color: var(--gold); }
+    .ph-team-overlay { position:absolute; inset:0; background: linear-gradient(to top, rgba(15,23,42,.9), transparent 60%); display:flex; align-items:flex-end; justify-content:center; gap: 10px; padding-bottom: 24px; opacity:0; transition: opacity .3s; }
+    .ph-team:hover .ph-team-overlay { opacity:1; }
+    .ph-team-overlay a { width: 38px; height: 38px; border-radius: 50%; background: var(--white); color: var(--navy); display:grid; place-items:center; font-weight: 700; font-size: 12px; transition: all .25s; }
+    .ph-team-overlay a:hover { background: var(--gold); transform: translateY(-3px); }
+    .ph-team h4 { font-size: 17px; margin-bottom: 4px; }
+    .ph-team p { font-size: 13px; }
 
-  /* TEAM */
-  .ph-team-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
-  .ph-team { text-align:center; }
-  .ph-team-photo { position:relative; aspect-ratio: 4/5; border-radius: 20px; background: linear-gradient(135deg, #0F172A, #1e293b); overflow:hidden; margin-bottom: 18px; display:grid; place-items:center; transition: transform .35s; }
-  .ph-team:hover .ph-team-photo { transform: scale(1.03); }
-  .ph-team-photo > span { font-family:'Poppins'; font-size: 56px; font-weight: 700; color: #F59E0B; }
-  .ph-team-overlay { position:absolute; inset:0; background: linear-gradient(to top, rgba(15,23,42,.9), transparent 60%); display:flex; align-items:flex-end; justify-content:center; gap: 10px; padding-bottom: 24px; opacity:0; transition: opacity .3s; }
-  .ph-team:hover .ph-team-overlay { opacity:1; }
-  .ph-team-overlay a { width: 38px; height: 38px; border-radius: 50%; background: #FFFFFF; color: #0F172A; display:grid; place-items:center; font-weight: 700; font-size: 12px; transition: all .25s; }
-  .ph-team-overlay a:hover { background: #F59E0B; transform: translateY(-3px); }
-  .ph-team h4 { font-size: 17px; margin-bottom: 4px; }
-  .ph-team p { font-size: 13px; }
+    /* FAQ */
+    .ph-faq-wrap { max-width: 820px; margin: 0 auto; }
+    .ph-faq { display:flex; flex-direction:column; gap: 14px; }
+    .ph-faq-item { background: var(--white); border: 1px solid var(--line); border-radius: 16px; overflow:hidden; transition: all .3s; }
+    .ph-faq-item.ph-faq-open { box-shadow: 0 12px 30px rgba(15,23,42,.08); border-color: transparent; }
+    .ph-faq-q { width:100%; background:none; border:none; padding: 22px 26px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:'Poppins'; font-weight: 600; font-size: 16px; color: var(--navy); text-align:left; }
+    .ph-faq-q i { font-style:normal; font-size: 22px; color: var(--gold); transition: transform .3s; font-weight: 300; }
+    .ph-faq-open .ph-faq-q i { transform: rotate(45deg); }
+    .ph-faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
+    .ph-faq-open .ph-faq-a { max-height: 200px; }
+    .ph-faq-a p { padding: 0 26px 22px; font-size: 15px; }
 
-  /* FAQ */
-  .ph-faq-wrap { max-width: 820px; }
-  .ph-faq { display:flex; flex-direction:column; gap: 14px; }
-  .ph-faq-item { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; overflow:hidden; transition: all .3s; }
-  .ph-faq-item.ph-faq-open { box-shadow: 0 12px 30px rgba(15,23,42,.08); border-color: transparent; }
-  .ph-faq-q { width:100%; background:none; border:none; padding: 22px 26px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; font-family:'Poppins'; font-weight: 600; font-size: 16px; color: #0F172A; text-align:left; }
-  .ph-faq-q i { font-style:normal; font-size: 22px; color: #F59E0B; transition: transform .3s; font-weight: 300; }
-  .ph-faq-open .ph-faq-q i { transform: rotate(45deg); }
-  .ph-faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease; }
-  .ph-faq-open .ph-faq-a { max-height: 200px; }
-  .ph-faq-a p { padding: 0 26px 22px; font-size: 15px; }
+    /* CTA */
+    .ph-cta-section { position: relative; padding: 110px 0; overflow: hidden; }
+    .ph-cta-bg { position:absolute; inset:0; background: linear-gradient(135deg, var(--navy) 0%, #1e293b 50%, var(--blue) 100%); }
+    .ph-cta-bg::before, .ph-cta-bg::after { content:""; position:absolute; border-radius:50%; filter: blur(80px); }
+    .ph-cta-bg::before { width: 400px; height:400px; background: var(--gold); opacity: .25; top:-100px; left:-50px; }
+    .ph-cta-bg::after { width: 500px; height:500px; background: var(--blue); opacity:.3; bottom:-150px; right:-100px; }
+    .ph-cta-inner { position:relative; text-align:center; max-width: 760px; margin: 0 auto; color: var(--white); }
+    .ph-cta-inner h2 { color: var(--white); }
+    .ph-cta-inner p { color: rgba(255,255,255,.8); font-size: 17px; margin: 18px 0 32px; }
+    .ph-cta-inner .ph-hero-ctas { justify-content:center; margin: 0; }
 
-  /* CTA */
-  .ph-cta-section { position: relative; padding: 110px 0; overflow: hidden; }
-  .ph-cta-bg { position:absolute; inset:0; background: linear-gradient(135deg, #0F172A 0%, #1e293b 50%, #2563EB 100%); }
-  .ph-cta-bg::before, .ph-cta-bg::after { content:""; position:absolute; border-radius:50%; filter: blur(80px); }
-  .ph-cta-bg::before { width: 400px; height:400px; background: #F59E0B; opacity: .25; top:-100px; left:-50px; }
-  .ph-cta-bg::after { width: 500px; height:500px; background: #2563EB; opacity:.3; bottom:-150px; right:-100px; }
-  .ph-cta-inner { position:relative; text-align:center; max-width: 760px; margin: 0 auto; color: #FFFFFF; }
-  .ph-cta-inner h2 { color: #FFFFFF; }
-  .ph-cta-inner p { color: rgba(255,255,255,.8); font-size: 17px; margin: 18px 0 32px; }
-  .ph-cta-inner .ph-hero-ctas { justify-content:center; margin: 0; }
+    /* CONTACT */
+    .ph-contact { display:grid; grid-template-columns: 1fr; gap: 40px; justify-items:center; text-align:center; }
+    .ph-contact > div:first-child { max-width: 520px; }
+    .ph-contact p { font-size: 16px; margin: 16px 0 32px; }
+    .ph-contact-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap: 22px; text-align:left; }
+    .ph-contact-list li { display:flex; gap: 18px; align-items:flex-start; }
+    .ph-contact-list span { width: 48px; height: 48px; border-radius: 14px; background: var(--bg); display:grid; place-items:center; font-size: 20px; color: var(--blue); flex-shrink:0; border: 1px solid var(--line); }
+    .ph-contact-list b { display:block; font-family:'Poppins'; color: var(--navy); margin-bottom: 4px; font-size: 14px; }
+    .ph-contact-list div { font-size: 15px; color: var(--muted); }
 
-  /* CONTACT */
-  .ph-contact { display:grid; grid-template-columns: 1fr 1.1fr; gap: 70px; align-items:start; }
-  .ph-contact p { font-size: 16px; margin: 16px 0 32px; }
-  .ph-contact-list { list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap: 22px; }
-  .ph-contact-list li { display:flex; gap: 18px; align-items:flex-start; }
-  .ph-contact-list span { width: 48px; height: 48px; border-radius: 14px; background: #F8FAFC; display:grid; place-items:center; font-size: 20px; color: #2563EB; flex-shrink:0; border: 1px solid #E2E8F0; }
-  .ph-contact-list b { display:block; font-family:'Poppins'; color: #0F172A; margin-bottom: 4px; font-size: 14px; }
-  .ph-contact-list div { font-size: 15px; color: #64748B; }
-  .ph-form { background: #FFFFFF; border-radius: 24px; padding: 36px; border: 1px solid #E2E8F0; box-shadow: 0 20px 60px rgba(15,23,42,.08); display:flex; flex-direction:column; gap: 18px; }
-  .ph-form-row { display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .ph-form label { display:block; font-size: 13px; font-weight: 600; color: #0F172A; margin-bottom: 8px; font-family:'Poppins'; }
-  .ph-form input, .ph-form textarea { width:100%; padding: 14px 16px; border: 1px solid #E2E8F0; border-radius: 12px; font-family:'Inter'; font-size: 15px; color: #1E293B; transition: all .25s; background: #F8FAFC; }
-  .ph-form input:focus, .ph-form textarea:focus { outline:none; border-color: #2563EB; background: #FFFFFF; box-shadow: 0 0 0 4px rgba(37,99,235,.1); }
-  .ph-form textarea { resize: vertical; }
-  .ph-form-btn { margin-top: 8px; padding: 16px; }
+    /* FOOTER */
+    .ph-footer { background: var(--navy); color: rgba(255,255,255,.7); padding: 80px 0 0; }
+    .ph-footer-grid { display:grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 50px; padding-bottom: 60px; }
+    .ph-logo-light { color: var(--white); margin-bottom: 18px; }
+    .ph-foot-tag { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+    .ph-footer h5 { color: var(--white); font-size: 15px; margin-bottom: 22px; font-family:'Poppins'; }
+    .ph-footer a { display:block; font-size: 14px; margin-bottom: 12px; transition: color .2s; }
+    .ph-footer a:hover { color: var(--gold); }
+    .ph-socials { display:flex; gap: 10px; }
+    .ph-socials a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.08); display:grid; place-items:center; font-size: 12px; font-weight: 700; color: var(--white); margin:0; transition: all .25s; }
+    .ph-socials a:hover { background: var(--gold); color: var(--navy); transform: translateY(-3px); }
 
-  /* FOOTER */
-  .ph-footer { background: #0F172A; color: rgba(255,255,255,.7); padding: 80px 0 0; }
-  .ph-footer-grid { display:grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 50px; padding-bottom: 60px; }
-  .ph-logo-light { color: #FFFFFF; margin-bottom: 18px; }
-  .ph-foot-tag { font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
-  .ph-footer h5 { color: #FFFFFF; font-size: 15px; margin-bottom: 22px; font-family:'Poppins'; }
-  .ph-footer a { display:block; font-size: 14px; margin-bottom: 12px; transition: color .2s; }
-  .ph-footer a:hover { color: #F59E0B; }
-  .ph-socials { display:flex; gap: 10px; }
-  .ph-socials a { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.08); display:grid; place-items:center; font-size: 12px; font-weight: 700; color: #FFFFFF; margin:0; transition: all .25s; }
-  .ph-socials a:hover { background: #F59E0B; color: #0F172A; transform: translateY(-3px); }
-  .ph-news { display:flex; gap: 8px; margin-top: 4px; }
-  .ph-news input { flex:1; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.05); color: #FFFFFF; font-family:'Inter'; font-size: 14px; outline: none; }
-  .ph-news input::placeholder { color: rgba(255,255,255,.4); }
-  .ph-news input:focus { border-color: #F59E0B; }
-  .ph-news button { width: 48px; border-radius: 12px; background: #F59E0B; border:none; color: #0F172A; font-size: 18px; cursor:pointer; transition: all .25s; }
-  .ph-news button:hover { transform: scale(1.05); }
-  .ph-foot-bottom { border-top: 1px solid rgba(255,255,255,.08); padding: 24px 0; font-size: 13px; }
-  .ph-foot-bottom .ph-container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px; }
+    /* BACK TO TOP */
+    .ph-btt { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: var(--white); display:grid; place-items:center; box-shadow: 0 10px 30px rgba(15,23,42,.3); opacity:0; visibility:hidden; transition: all .3s; z-index: 90; font-size: 18px; }
+    .ph-btt.ph-show { opacity:1; visibility:visible; }
+    .ph-btt:hover { background: var(--gold); color: var(--navy); transform: translateY(-3px); }
 
-  /* BACK TO TOP */
-  .ph-btt { position: fixed; bottom: 30px; right: 30px; width: 48px; height: 48px; border-radius: 50%; background: #0F172A; color: #FFFFFF; display:grid; place-items:center; box-shadow: 0 10px 30px rgba(15,23,42,.3); opacity:0; visibility:hidden; transition: all .3s; z-index: 90; font-size: 18px; }
-  .ph-btt.ph-show { opacity:1; visibility:visible; }
-  .ph-btt:hover { background: #F59E0B; color: #0F172A; transform: translateY(-3px); }
+    /* REVEAL */
+    .ph-reveal { opacity:0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+    .ph-reveal.ph-in { opacity:1; transform: translateY(0); }
 
-  /* REVEAL */
-  .ph-reveal { opacity:0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
-  .ph-reveal.ph-in { opacity:1; transform: translateY(0); }
-
-  /* RESPONSIVE */
-  @media (max-width: 1024px) {
-    .ph-hero-grid { grid-template-columns: 1fr; gap: 50px; }
-    .ph-about, .ph-invest, .ph-contact { grid-template-columns: 1fr; gap: 50px; }
-    .ph-prop-grid, .ph-svc-grid { grid-template-columns: repeat(2, 1fr); }
-    .ph-why-grid, .ph-team-grid { grid-template-columns: repeat(2, 1fr); }
-    .ph-search { grid-template-columns: repeat(2, 1fr); }
-    .ph-search-field { border-right: none; border-bottom: 1px solid #E2E8F0; padding-bottom: 14px; }
-    .ph-search-btn { grid-column: 1 / -1; }
-    .ph-footer-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 768px) {
-    .ph-links, .ph-nav .ph-cta { display:none; }
-    .ph-burger { display:flex; }
-    .ph-mobile { position:fixed; top: 70px; left: 16px; right: 16px; background: #FFFFFF; border-radius: 20px; padding: 24px; flex-direction:column; gap: 14px; box-shadow: 0 20px 60px rgba(15,23,42,.2); transform: translateY(-20px); opacity:0; pointer-events:none; transition: all .3s; display:flex; }
-    .ph-mobile.ph-open { transform: translateY(0); opacity:1; pointer-events:auto; }
-    .ph-mlink { color: #1E293B; font-weight: 500; padding: 8px 0; border-bottom: 1px solid #E2E8F0; }
-    .ph-mobile .ph-cta { margin-top: 8px; }
-    .ph-section, .ph-cta-section { padding: 70px 0; }
-    .ph-hero { padding: 110px 0 40px; }
-    .ph-trust { gap: 24px; }
-    .ph-trust div b { font-size: 28px; }
-    .ph-prop-grid, .ph-svc-grid, .ph-why-grid, .ph-team-grid, .ph-roi-grid, .ph-footer-grid, .ph-stats, .ph-form-row { grid-template-columns: 1fr; }
-    .ph-search { grid-template-columns: 1fr; }
-    .ph-about-badge { right: 16px; bottom: -16px; padding: 16px 20px; }
-    .ph-about-badge b { font-size: 32px; }
-    .ph-slider { padding: 40px 24px 30px; }
-    .ph-quote { font-size: 16px; }
-    .ph-chip-1, .ph-chip-2 { display:none; }
-    .ph-foot-bottom .ph-container { justify-content:center; text-align:center; }
-  }
-</style>
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .ph-hero-grid { grid-template-columns: 1fr; gap: 50px; }
+      .ph-about, .ph-invest, .ph-contact { grid-template-columns: 1fr; gap: 50px; }
+      .ph-prop-grid, .ph-svc-grid { grid-template-columns: repeat(2, 1fr); }
+      .ph-why-grid, .ph-team-grid { grid-template-columns: repeat(2, 1fr); }
+      .ph-footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .ph-links, .ph-nav .ph-cta { display:none; }
+      .ph-burger { display:flex; }
+      .ph-mobile { position:fixed; top: 70px; left: 16px; right: 16px; background: var(--white); border-radius: 20px; padding: 24px; flex-direction:column; gap: 14px; box-shadow: 0 20px 60px rgba(15,23,42,.2); transform: translateY(-20px); opacity:0; pointer-events:none; transition: all .3s; display:flex; }
+      .ph-mobile.ph-open { transform: translateY(0); opacity:1; pointer-events:auto; }
+      .ph-mlink { color: var(--text); font-weight: 500; padding: 8px 0; border-bottom: 1px solid var(--line); }
+      .ph-mobile .ph-cta { margin-top: 8px; }
+      .ph-section, .ph-cta-section { padding: 70px 0; }
+      .ph-hero { padding: 110px 0 40px; }
+      .ph-trust { gap: 24px; }
+      .ph-trust div b { font-size: 28px; }
+      .ph-prop-grid, .ph-svc-grid, .ph-why-grid, .ph-team-grid, .ph-roi-grid, .ph-footer-grid, .ph-stats { grid-template-columns: 1fr; }
+      .ph-about-badge { right: 16px; bottom: -16px; padding: 16px 20px; }
+      .ph-about-badge b { font-size: 32px; }
+      .ph-slider { padding: 40px 24px 30px; }
+      .ph-quote { font-size: 16px; }
+      .ph-chip-1, .ph-chip-2 { display:none; }
+      .ph-foot-bottom .ph-container { justify-content:center; text-align:center; }
+    }
+  </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav id="ph-nav" class="ph-nav">
-  <div class="ph-container ph-nav-inner">
-    <a href="#home" class="ph-logo">
-      <span class="ph-logo-mark">PH</span>
-      <span>PROPERTY <b>HUB</b></span>
-    </a>
-    <div class="ph-links">
-      <a href="#home" class="ph-link ph-active">Home</a>
-      <a href="#properties" class="ph-link">Properties</a>
-      <a href="#services" class="ph-link">Services</a>
-      <a href="#about" class="ph-link">About</a>
-      <a href="#testimonials" class="ph-link">Testimonials</a>
-      <a href="#contact" class="ph-link">Contact</a>
-    </div>
-    <a href="#contact" class="ph-cta ph-cta-gold ph-cta-sm">Find Your Dream Home</a>
-    <button class="ph-burger" aria-label="Menu" onclick="toggleMenu()">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <div id="ph-mobile" class="ph-mobile">
-    <a href="#home" onclick="closeMenu()" class="ph-mlink">Home</a>
-    <a href="#properties" onclick="closeMenu()" class="ph-mlink">Properties</a>
-    <a href="#services" onclick="closeMenu()" class="ph-mlink">Services</a>
-    <a href="#about" onclick="closeMenu()" class="ph-mlink">About</a>
-    <a href="#testimonials" onclick="closeMenu()" class="ph-mlink">Testimonials</a>
-    <a href="#contact" onclick="closeMenu()" class="ph-mlink">Contact</a>
-    <a href="#contact" onclick="closeMenu()" class="ph-cta ph-cta-gold">Find Your Dream Home</a>
-  </div>
-</nav>
-
-<!-- HERO -->
-<section id="home" class="ph-hero">
-  <div class="ph-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80')"></div>
-  <div class="ph-hero-overlay"></div>
-  <div class="ph-float ph-float-1"></div>
-  <div class="ph-float ph-float-2"></div>
-  <div class="ph-float ph-float-3"></div>
-  <div class="ph-container ph-hero-grid">
-    <div class="ph-hero-text">
-      <span class="ph-eyebrow">&#9733; Trusted by 12,000+ clients worldwide</span>
-      <h1 class="ph-h1">Find The Perfect <span class="ph-grad">Property</span> For Your Future</h1>
-      <p class="ph-sub">Discover luxury homes, apartments, villas, and commercial properties in the world's most coveted locations — curated by experts who care.</p>
-      <div class="ph-hero-ctas">
-        <a href="#properties" class="ph-cta ph-cta-gold">Explore Properties &#8594;</a>
-        <a href="#contact" class="ph-cta ph-cta-ghost">Schedule Consultation</a>
-      </div>
-      <div class="ph-trust">
-        <div><b data-counter="2500">0</b><span>+ Properties</span></div>
-        <div><b data-counter="98">0</b><span>% Satisfaction</span></div>
-        <div><b data-counter="25">0</b><span>+ Cities</span></div>
-      </div>
-    </div>
-    <div class="ph-hero-card-wrap ph-reveal">
-      <div class="ph-hero-card">
-        <div class="ph-hero-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80')"></div>
-        <div class="ph-hero-badge"><span class="ph-dot-gold"></span> Featured</div>
-        <div class="ph-hero-info">
-          <h4>Azure Beach Villa</h4>
-          <p>Malibu, California</p>
-          <div class="ph-hero-price">$8,750,000</div>
-        </div>
-      </div>
-      <div class="ph-glass-chip ph-chip-1">&#9733; 4.9 Rating</div>
-      <div class="ph-glass-chip ph-chip-2">+18% ROI</div>
-    </div>
-  </div>
-
-  <!-- SEARCH -->
-  <div class="ph-container">
-    <div class="ph-search ph-reveal">
-      <div class="ph-search-field">
-        <label>Location</label>
-        <select><option>Any City</option><option>New York</option><option>Los Angeles</option><option>Miami</option><option>London</option></select>
-      </div>
-      <div class="ph-search-field">
-        <label>Property Type</label>
-        <select><option>All Types</option><option>Villa</option><option>Apartment</option><option>Penthouse</option><option>Commercial</option></select>
-      </div>
-      <div class="ph-search-field">
-        <label>Price Range</label>
-        <select><option>Any Price</option><option>$0 – $1M</option><option>$1M – $5M</option><option>$5M – $10M</option><option>$10M+</option></select>
-      </div>
-      <div class="ph-search-field">
-        <label>Bedrooms</label>
-        <select><option>Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option></select>
-      </div>
-      <button class="ph-cta ph-cta-gold ph-search-btn">Search</button>
-    </div>
-  </div>
-</section>
-
-<!-- PROPERTIES -->
-<section id="properties" class="ph-section">
-  <div class="ph-container">
-    <div class="ph-head ph-reveal">
-      <span class="ph-eyebrow">Featured Listings</span>
-      <h2 class="ph-h2">Handpicked Luxury Properties</h2>
-      <p>A curated selection of the most exceptional homes available right now.</p>
-    </div>
-    <div class="ph-prop-grid">
-      <article class="ph-prop ph-reveal">
-        <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80')">
-          <button class="ph-fav" aria-label="Favorite">&#9829;</button>
-          <span class="ph-prop-tag">For Sale</span>
-        </div>
-        <div class="ph-prop-body">
-          <div class="ph-prop-top"><h3>Skyline Penthouse</h3><span class="ph-prop-price">$4,200,000</span></div>
-          <p class="ph-prop-loc">&#8982; Manhattan, New York</p>
-          <div class="ph-prop-meta"><span>&#128719; 3 Beds</span><span>&#128704; 3 Baths</span><span>&#9633; 2,850 sqft</span></div>
-        </div>
-      </article>
-      <article class="ph-prop ph-reveal">
-        <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80')">
-          <button class="ph-fav" aria-label="Favorite">&#9829;</button>
-          <span class="ph-prop-tag">For Sale</span>
-        </div>
-        <div class="ph-prop-body">
-          <div class="ph-prop-top"><h3>Azure Beach Villa</h3><span class="ph-prop-price">$8,750,000</span></div>
-          <p class="ph-prop-loc">&#8982; Malibu, California</p>
-          <div class="ph-prop-meta"><span>&#128719; 5 Beds</span><span>&#128704; 6 Baths</span><span>&#9633; 6,400 sqft</span></div>
-        </div>
-      </article>
-      <article class="ph-prop ph-reveal">
-        <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80')">
-          <button class="ph-fav" aria-label="Favorite">&#9829;</button>
-          <span class="ph-prop-tag">For Sale</span>
-        </div>
-        <div class="ph-prop-body">
-          <div class="ph-prop-top"><h3>Alpine Glass House</h3><span class="ph-prop-price">$6,100,000</span></div>
-          <p class="ph-prop-loc">&#8982; Aspen, Colorado</p>
-          <div class="ph-prop-meta"><span>&#128719; 4 Beds</span><span>&#128704; 4 Baths</span><span>&#9633; 4,900 sqft</span></div>
-        </div>
-      </article>
-      <article class="ph-prop ph-reveal">
-        <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&q=80')">
-          <button class="ph-fav" aria-label="Favorite">&#9829;</button>
-          <span class="ph-prop-tag">For Sale</span>
-        </div>
-        <div class="ph-prop-body">
-          <div class="ph-prop-top"><h3>The Aurora Residences</h3><span class="ph-prop-price">$2,300,000</span></div>
-          <p class="ph-prop-loc">&#8982; Downtown Chicago</p>
-          <div class="ph-prop-meta"><span>&#128719; 2 Beds</span><span>&#128704; 2 Baths</span><span>&#9633; 1,950 sqft</span></div>
-        </div>
-      </article>
-      <article class="ph-prop ph-reveal">
-        <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&q=80')">
-          <button class="ph-fav" aria-label="Favorite">&#9829;</button>
-          <span class="ph-prop-tag">For Sale</span>
-        </div>
-        <div class="ph-prop-body">
-          <div class="ph-prop-top"><h3>Villa Mediterr&aacute;nea</h3><span class="ph-prop-price">$5,400,000</span></div>
-          <p class="ph-prop-loc">&#8982; Marbella, Spain</p>
-          <div class="ph-prop-meta"><span>&#128719; 6 Beds</span><span>&#128704; 5 Baths</span><span>&#9633; 5,800 sqft</span></div>
-        </div>
-      </article>
-      <article class="ph-prop ph-reveal">
-        <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=800&q=80')">
-          <button class="ph-fav" aria-label="Favorite">&#9829;</button>
-          <span class="ph-prop-tag">For Sale</span>
-        </div>
-        <div class="ph-prop-body">
-          <div class="ph-prop-top"><h3>Noir Townhouse</h3><span class="ph-prop-price">$1,850,000</span></div>
-          <p class="ph-prop-loc">&#8982; Brooklyn, New York</p>
-          <div class="ph-prop-meta"><span>&#128719; 4 Beds</span><span>&#128704; 3 Baths</span><span>&#9633; 2,400 sqft</span></div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- WHY CHOOSE -->
-<section class="ph-section ph-section-alt">
-  <div class="ph-container">
-    <div class="ph-head ph-reveal">
-      <span class="ph-eyebrow">Why Property Hub</span>
-      <h2 class="ph-h2">A Standard Above the Rest</h2>
-      <p>Four reasons clients trust us with their most important investments.</p>
-    </div>
-    <div class="ph-why-grid">
-      <div class="ph-why ph-reveal">
-        <div class="ph-why-icon">&#10003;</div>
-        <h3>Verified Listings</h3>
-        <p>Every property is independently inspected, title-checked, and authenticated before listing.</p>
-      </div>
-      <div class="ph-why ph-reveal">
-        <div class="ph-why-icon">&#9733;</div>
-        <h3>Expert Agents</h3>
-        <p>Work with seasoned advisors averaging 12+ years in high-end real estate transactions.</p>
-      </div>
-      <div class="ph-why ph-reveal">
-        <div class="ph-why-icon">&#9962;</div>
-        <h3>Secure Transactions</h3>
-        <p>End-to-end encrypted closings with escrow protection on every deal we facilitate.</p>
-      </div>
-      <div class="ph-why ph-reveal">
-        <div class="ph-why-icon">&#9670;</div>
-        <h3>Premium Locations</h3>
-        <p>Exclusive access to off-market properties in the world's most desirable neighborhoods.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="ph-section">
-  <div class="ph-container ph-about">
-    <div class="ph-about-img-wrap ph-reveal">
-      <div class="ph-about-img" style="background-image:url('https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=800&q=80')"></div>
-      <div class="ph-about-badge"><b>15+</b><span>Years of<br>Excellence</span></div>
-    </div>
-    <div class="ph-about-text ph-reveal">
-      <span class="ph-eyebrow">About Property Hub</span>
-      <h2 class="ph-h2">Crafting Homes,<br>Building Legacies.</h2>
-      <p>Since 2009, Property Hub has redefined what it means to be a luxury real estate brand. We pair human expertise with rigorous market intelligence to help clients buy, sell, and invest with confidence.</p>
-      <div class="ph-stats">
-        <div><b data-counter="15">0</b><span>Years Experience</span></div>
-        <div><b data-counter="2500">0</b><span>Properties Sold</span></div>
-        <div><b data-counter="12000">0</b><span>Happy Clients</span></div>
-        <div><b data-counter="48">0</b><span>Industry Awards</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services" class="ph-section ph-section-dark">
-  <div class="ph-container">
-    <div class="ph-head ph-reveal ph-head-dark">
-      <span class="ph-eyebrow">What We Offer</span>
-      <h2 class="ph-h2">End-to-End Real Estate Services</h2>
-      <p>From your first viewing to long-term portfolio growth, we cover every step.</p>
-    </div>
-    <div class="ph-svc-grid">
-      <div class="ph-svc ph-reveal">
-        <div class="ph-svc-icon">&#127968;</div>
-        <h3>Property Buying</h3>
-        <p>Personalized acquisition with private viewings and negotiation support.</p>
-        <a href="#contact" class="ph-svc-link">Learn more &#8594;</a>
-      </div>
-      <div class="ph-svc ph-reveal">
-        <div class="ph-svc-icon">&#128188;</div>
-        <h3>Property Selling</h3>
-        <p>Targeted marketing campaigns that maximize value and time-to-close.</p>
-        <a href="#contact" class="ph-svc-link">Learn more &#8594;</a>
-      </div>
-      <div class="ph-svc ph-reveal">
-        <div class="ph-svc-icon">&#128273;</div>
-        <h3>Property Management</h3>
-        <p>Hands-off ownership with full-service tenant and maintenance care.</p>
-        <a href="#contact" class="ph-svc-link">Learn more &#8594;</a>
-      </div>
-      <div class="ph-svc ph-reveal">
-        <div class="ph-svc-icon">&#128161;</div>
-        <h3>Real Estate Consulting</h3>
-        <p>Strategic guidance for owners, developers, and institutional buyers.</p>
-        <a href="#contact" class="ph-svc-link">Learn more &#8594;</a>
-      </div>
-      <div class="ph-svc ph-reveal">
-        <div class="ph-svc-icon">&#128200;</div>
-        <h3>Investment Advisory</h3>
-        <p>Data-driven portfolio building across global luxury markets.</p>
-        <a href="#contact" class="ph-svc-link">Learn more &#8594;</a>
-      </div>
-      <div class="ph-svc ph-reveal">
-        <div class="ph-svc-icon">&#128477;</div>
-        <h3>Rental Services</h3>
-        <p>Curated short-term and long-term rentals in prime destinations.</p>
-        <a href="#contact" class="ph-svc-link">Learn more &#8594;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INVESTMENT -->
-<section class="ph-section">
-  <div class="ph-container ph-invest">
-    <div class="ph-reveal">
-      <span class="ph-eyebrow">Investment Opportunities</span>
-      <h2 class="ph-h2">Smart Capital Meets <span class="ph-grad">Prime Real Estate.</span></h2>
-      <p>Our investment desk has delivered consistent above-market returns by focusing on emerging luxury corridors and supply-constrained markets.</p>
-      <div class="ph-roi-grid">
-        <div><b data-counter="18">0</b><span>% Avg Annual ROI</span></div>
-        <div><b data-counter="3">0</b><span>.2x Portfolio Growth</span></div>
-        <div><b data-counter="92">0</b><span>% Occupancy Rate</span></div>
-      </div>
-      <a href="#contact" class="ph-cta ph-cta-gold">Talk To An Advisor &#8594;</a>
-    </div>
-    <div class="ph-chart ph-reveal">
-      <div class="ph-chart-head"><h4>Market Trends</h4><span class="ph-chart-up">&#9650; +24.6% YoY</span></div>
-      <div class="ph-bars">
-        <div class="ph-bar" style="height:40%;animation-delay:0ms"></div>
-        <div class="ph-bar" style="height:55%;animation-delay:80ms"></div>
-        <div class="ph-bar" style="height:48%;animation-delay:160ms"></div>
-        <div class="ph-bar" style="height:70%;animation-delay:240ms"></div>
-        <div class="ph-bar" style="height:65%;animation-delay:320ms"></div>
-        <div class="ph-bar" style="height:82%;animation-delay:400ms"></div>
-        <div class="ph-bar" style="height:78%;animation-delay:480ms"></div>
-        <div class="ph-bar" style="height:92%;animation-delay:560ms"></div>
-        <div class="ph-bar" style="height:88%;animation-delay:640ms"></div>
-        <div class="ph-bar" style="height:96%;animation-delay:720ms"></div>
-      </div>
-      <div class="ph-chart-foot"><span>2016</span><span>2018</span><span>2020</span><span>2022</span><span>2025</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- TESTIMONIALS -->
-<section id="testimonials" class="ph-section ph-section-alt">
-  <div class="ph-container">
-    <div class="ph-head ph-reveal">
-      <span class="ph-eyebrow">Client Stories</span>
-      <h2 class="ph-h2">Loved by Discerning Buyers</h2>
-      <p>What our clients say after working with the Property Hub team.</p>
-    </div>
-    <div class="ph-slider ph-reveal">
-      <div class="ph-slider-track">
-        <div class="ph-slide ph-slide-active">
-          <div class="ph-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="ph-quote">"Property Hub made acquiring our family estate effortless. Their agents understood exactly what we wanted — discreet, professional, and impeccable taste."</p>
-          <div class="ph-author">
-            <div class="ph-avatar">SB</div>
-            <div><b>Sophia Bennett</b><span>CEO, Bennett Capital</span></div>
-          </div>
-        </div>
-        <div class="ph-slide">
-          <div class="ph-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="ph-quote">"I've purchased three investment properties through Property Hub. Their market insights and ROI projections have been spot on every single time."</p>
-          <div class="ph-author">
-            <div class="ph-avatar">MW</div>
-            <div><b>Marcus Wright</b><span>Investor</span></div>
-          </div>
-        </div>
-        <div class="ph-slide">
-          <div class="ph-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <p class="ph-quote">"From the first viewing to closing day, every detail was handled with elegance. They redefined what luxury real estate service means to me."</p>
-          <div class="ph-author">
-            <div class="ph-avatar">ER</div>
-            <div><b>Elena Rodriguez</b><span>Architect</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="ph-slider-controls">
-        <button id="ph-prev" aria-label="Previous">&#8592;</button>
-        <div class="ph-dots">
-          <button class="ph-dot ph-dot-active" aria-label="Slide 1"></button>
-          <button class="ph-dot" aria-label="Slide 2"></button>
-          <button class="ph-dot" aria-label="Slide 3"></button>
-        </div>
-        <button id="ph-next" aria-label="Next">&#8594;</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TEAM -->
-<section class="ph-section">
-  <div class="ph-container">
-    <div class="ph-head ph-reveal">
-      <span class="ph-eyebrow">Meet The Team</span>
-      <h2 class="ph-h2">Our Top Advisors</h2>
-      <p>The people behind every successful Property Hub transaction.</p>
-    </div>
-    <div class="ph-team-grid">
-      <div class="ph-team ph-reveal">
-        <div class="ph-team-photo"><span>JP</span>
-          <div class="ph-team-overlay"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Twitter">tw</a></div>
-        </div>
-        <h4>Jonathan Pierce</h4>
-        <p>Senior Luxury Advisor</p>
-      </div>
-      <div class="ph-team ph-reveal">
-        <div class="ph-team-photo"><span>AO</span>
-          <div class="ph-team-overlay"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Twitter">tw</a></div>
-        </div>
-        <h4>Amara Okafor</h4>
-        <p>Director of Acquisitions</p>
-      </div>
-      <div class="ph-team ph-reveal">
-        <div class="ph-team-photo"><span>DK</span>
-          <div class="ph-team-overlay"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Twitter">tw</a></div>
-        </div>
-        <h4>Daniel Kim</h4>
-        <p>Investment Specialist</p>
-      </div>
-      <div class="ph-team ph-reveal">
-        <div class="ph-team-photo"><span>IM</span>
-          <div class="ph-team-overlay"><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">ig</a><a href="#" aria-label="Twitter">tw</a></div>
-        </div>
-        <h4>Isabella Moretti</h4>
-        <p>International Sales Lead</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="ph-section ph-section-alt">
-  <div class="ph-container ph-faq-wrap">
-    <div class="ph-head ph-reveal">
-      <span class="ph-eyebrow">FAQ</span>
-      <h2 class="ph-h2">Questions, Answered.</h2>
-      <p>Everything you need to know before working with us.</p>
-    </div>
-    <div class="ph-faq">
-      <div class="ph-faq-item ph-reveal">
-        <button class="ph-faq-q" onclick="toggleFaq(0)"><span>How do I buy a property through Property Hub?</span><i>+</i></button>
-        <div class="ph-faq-a"><p>Schedule a complimentary consultation with one of our advisors. We'll curate a shortlist based on your goals, arrange private viewings, and guide you through negotiation, financing, and closing.</p></div>
-      </div>
-      <div class="ph-faq-item ph-reveal">
-        <button class="ph-faq-q" onclick="toggleFaq(1)"><span>Do you offer financing assistance?</span><i>+</i></button>
-        <div class="ph-faq-a"><p>Yes. We partner with leading private banks and mortgage specialists to secure preferential rates and structures tailored to high-value transactions.</p></div>
-      </div>
-      <div class="ph-faq-item ph-reveal">
-        <button class="ph-faq-q" onclick="toggleFaq(2)"><span>How are properties verified?</span><i>+</i></button>
-        <div class="ph-faq-a"><p>Every listing undergoes a multi-step verification including title checks, on-site inspection, valuation review, and seller authentication before being published.</p></div>
-      </div>
-      <div class="ph-faq-item ph-reveal">
-        <button class="ph-faq-q" onclick="toggleFaq(3)"><span>What locations do you cover?</span><i>+</i></button>
-        <div class="ph-faq-a"><p>We operate in 25+ prime markets across North America, Europe, and the Middle East, with a focused network in metropolitan and resort destinations.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="ph-cta-section">
-  <div class="ph-cta-bg"></div>
-  <div class="ph-container ph-cta-inner ph-reveal">
-    <h2 class="ph-h2">Ready To Find Your <span class="ph-grad">Dream Property?</span></h2>
-    <p>Join thousands of clients who've discovered their perfect home with Property Hub.</p>
-    <div class="ph-hero-ctas">
-      <a href="#properties" class="ph-cta ph-cta-gold">Browse Properties</a>
-      <a href="#contact" class="ph-cta ph-cta-ghost-light">Contact Agent</a>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="ph-section">
-  <div class="ph-container ph-contact">
-    <div class="ph-reveal">
-      <span class="ph-eyebrow">Get In Touch</span>
-      <h2 class="ph-h2">Let's Find Your<br>Next Home Together.</h2>
-      <p>Our advisors respond within 2 hours during business days.</p>
-      <ul class="ph-contact-list">
-        <li><span>&#8982;</span><div><b>Address</b>432 Park Avenue, New York, NY 10022</div></li>
-        <li><span>&#9742;</span><div><b>Phone</b>+1 (212) 555-0142</div></li>
-        <li><span>&#9993;</span><div><b>Email</b>hello@propertyhub.com</div></li>
-        <li><span>&#9783;</span><div><b>Hours</b>Mon–Sat, 9:00 AM – 7:00 PM</div></li>
-      </ul>
-    </div>
-    <form class="ph-form ph-reveal" onsubmit="event.preventDefault(); alert('Thanks! Our team will reach out shortly.');">
-      <div class="ph-form-row">
-        <div><label>Full Name</label><input required placeholder="Jane Doe" /></div>
-        <div><label>Email</label><input required type="email" placeholder="jane@example.com" /></div>
-      </div>
-      <div><label>Phone</label><input type="tel" placeholder="+1 (555) 000-0000" /></div>
-      <div><label>Message</label><textarea required rows="5" placeholder="Tell us what you're looking for..."></textarea></div>
-      <button type="submit" class="ph-cta ph-cta-gold ph-form-btn">Send Message &#8594;</button>
-    </form>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="ph-footer">
-  <div class="ph-container ph-footer-grid">
-    <div>
-      <a href="#home" class="ph-logo ph-logo-light">
+  <nav id="ph-nav" class="ph-nav">
+    <div class="ph-container ph-nav-inner">
+      <a href="#home" class="ph-logo">
         <span class="ph-logo-mark">PH</span>
         <span>PROPERTY <b>HUB</b></span>
       </a>
-      <p class="ph-foot-tag">Luxury real estate, reimagined for the discerning buyer.</p>
-      <div class="ph-socials">
-        <a href="#" aria-label="Facebook">f</a>
-        <a href="#" aria-label="Instagram">ig</a>
-        <a href="#" aria-label="LinkedIn">in</a>
-        <a href="#" aria-label="Twitter">tw</a>
+      <div class="ph-links">
+        <a href="#home" class="ph-link ph-active">Home</a>
+        <a href="#properties" class="ph-link">Properties</a>
+        <a href="#services" class="ph-link">Services</a>
+        <a href="#about" class="ph-link">About</a>
+        <a href="#testimonials" class="ph-link">Testimonials</a>
+        <a href="#contact" class="ph-link">Contact</a>
+      </div>
+      <a href="#contact" class="ph-cta ph-cta-gold ph-cta-sm">Find Your Dream Home</a>
+      <button class="ph-burger" aria-label="Menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div id="ph-mobile" class="ph-mobile">
+      <a href="#home" class="ph-mlink" onclick="closeMenu()">Home</a>
+      <a href="#properties" class="ph-mlink" onclick="closeMenu()">Properties</a>
+      <a href="#services" class="ph-mlink" onclick="closeMenu()">Services</a>
+      <a href="#about" class="ph-mlink" onclick="closeMenu()">About</a>
+      <a href="#testimonials" class="ph-mlink" onclick="closeMenu()">Testimonials</a>
+      <a href="#contact" class="ph-mlink" onclick="closeMenu()">Contact</a>
+      <a href="#contact" class="ph-cta ph-cta-gold" onclick="closeMenu()">Find Your Dream Home</a>
+    </div>
+  </nav>
+
+  <section id="home" class="ph-hero">
+    <div class="ph-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80')"></div>
+    <div class="ph-hero-overlay"></div>
+    <div class="ph-float ph-float-1"></div>
+    <div class="ph-float ph-float-2"></div>
+    <div class="ph-float ph-float-3"></div>
+    <div class="ph-container ph-hero-grid">
+      <div class="ph-hero-text">
+        <span class="ph-eyebrow">Trusted by 12,000+ clients worldwide</span>
+        <h1 class="ph-h1">Find The Perfect <span class="ph-grad">Property</span> For Your Future</h1>
+        <p class="ph-sub">Discover luxury homes, apartments, villas, and commercial properties in the world's most coveted locations — curated by experts who care.</p>
+        <div class="ph-hero-ctas">
+          <a href="#properties" class="ph-cta ph-cta-gold">Explore Properties →</a>
+          <a href="#contact" class="ph-cta ph-cta-ghost">Schedule Consultation</a>
+        </div>
+        <div class="ph-trust">
+          <div><b data-counter="2500">0</b><span>+ Properties</span></div>
+          <div><b data-counter="98">0</b><span>% Satisfaction</span></div>
+          <div><b data-counter="25">0</b><span>+ Cities</span></div>
+        </div>
+      </div>
+      <div class="ph-hero-card-wrap ph-reveal">
+        <div class="ph-hero-card">
+          <div class="ph-hero-img" style="background-image:url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="ph-hero-badge"><span class="ph-dot-gold"></span> Featured</div>
+          <div class="ph-hero-info">
+            <h4>Azure Beach Villa</h4>
+            <p>Malibu, California</p>
+            <div class="ph-hero-price">$8,750,000</div>
+          </div>
+        </div>
+        <div class="ph-glass-chip ph-chip-1">★ 4.9 Rating</div>
+        <div class="ph-glass-chip ph-chip-2">+18% ROI</div>
       </div>
     </div>
-    <div>
-      <h5>Quick Links</h5>
-      <a href="#home">Home</a><a href="#properties">Properties</a>
-      <a href="#about">About</a><a href="#contact">Contact</a>
-    </div>
-    <div>
-      <h5>Services</h5>
-      <a href="#services">Buying</a><a href="#services">Selling</a>
-      <a href="#services">Management</a><a href="#services">Investment</a>
-    </div>
-    <div>
-      <h5>Newsletter</h5>
-      <p class="ph-foot-tag">New listings and market insights, monthly.</p>
-      <form class="ph-news" onsubmit="event.preventDefault(); alert('Subscribed!');">
-        <input type="email" required placeholder="you@email.com" />
-        <button type="submit">&#8594;</button>
-      </form>
-    </div>
-  </div>
-  <div class="ph-foot-bottom">
+  </section>
+
+  <section id="properties" class="ph-section">
     <div class="ph-container">
-      <span>&copy; <script>document.write(new Date().getFullYear())</script> Property Hub. All rights reserved.</span>
-      <span>Privacy &middot; Terms &middot; Cookies</span>
+      <div class="ph-head ph-reveal">
+        <span class="ph-eyebrow">Featured Listings</span>
+        <h2 class="ph-h2">Some of our homes available right now</h2>
+        <p>A curated selection of the most exceptional homes available right now.</p>
+      </div>
+      <div class="ph-prop-grid">
+        <article class="ph-prop ph-reveal">
+          <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80')">
+            <button class="ph-fav" aria-label="Favorite">♥</button>
+            <span class="ph-prop-tag">For Sale</span>
+          </div>
+          <div class="ph-prop-body">
+            <div class="ph-prop-top">
+              <h3>Skyline Penthouse</h3>
+              <span class="ph-prop-price">$4,200,000</span>
+            </div>
+            <p class="ph-prop-loc">⌖ Manhattan, New York</p>
+            <div class="ph-prop-meta">
+              <span>🛏 3 Beds</span>
+              <span>🛁 3 Baths</span>
+              <span>◱ 2,850 sqft</span>
+            </div>
+          </div>
+        </article>
+        <article class="ph-prop ph-reveal">
+          <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=800&q=80')">
+            <button class="ph-fav" aria-label="Favorite">♥</button>
+            <span class="ph-prop-tag">For Sale</span>
+          </div>
+          <div class="ph-prop-body">
+            <div class="ph-prop-top">
+              <h3>Azure Beach Villa</h3>
+              <span class="ph-prop-price">$8,750,000</span>
+            </div>
+            <p class="ph-prop-loc">⌖ Malibu, California</p>
+            <div class="ph-prop-meta">
+              <span>🛏 5 Beds</span>
+              <span>🛁 6 Baths</span>
+              <span>◱ 6,400 sqft</span>
+            </div>
+          </div>
+        </article>
+        <article class="ph-prop ph-reveal">
+          <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')">
+            <button class="ph-fav" aria-label="Favorite">♥</button>
+            <span class="ph-prop-tag">For Sale</span>
+          </div>
+          <div class="ph-prop-body">
+            <div class="ph-prop-top">
+              <h3>Alpine Glass House</h3>
+              <span class="ph-prop-price">$6,100,000</span>
+            </div>
+            <p class="ph-prop-loc">⌖ Aspen, Colorado</p>
+            <div class="ph-prop-meta">
+              <span>🛏 4 Beds</span>
+              <span>🛁 4 Baths</span>
+              <span>◱ 4,900 sqft</span>
+            </div>
+          </div>
+        </article>
+        <article class="ph-prop ph-reveal">
+          <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=800&q=80')">
+            <button class="ph-fav" aria-label="Favorite">♥</button>
+            <span class="ph-prop-tag">For Sale</span>
+          </div>
+          <div class="ph-prop-body">
+            <div class="ph-prop-top">
+              <h3>The Aurora Residences</h3>
+              <span class="ph-prop-price">$2,300,000</span>
+            </div>
+            <p class="ph-prop-loc">⌖ Downtown Chicago</p>
+            <div class="ph-prop-meta">
+              <span>🛏 2 Beds</span>
+              <span>🛁 2 Baths</span>
+              <span>◱ 1,950 sqft</span>
+            </div>
+          </div>
+        </article>
+        <article class="ph-prop ph-reveal">
+          <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=800&q=80')">
+            <button class="ph-fav" aria-label="Favorite">♥</button>
+            <span class="ph-prop-tag">For Sale</span>
+          </div>
+          <div class="ph-prop-body">
+            <div class="ph-prop-top">
+              <h3>Villa Mediterránea</h3>
+              <span class="ph-prop-price">$5,400,000</span>
+            </div>
+            <p class="ph-prop-loc">⌖ Marbella, Spain</p>
+            <div class="ph-prop-meta">
+              <span>🛏 6 Beds</span>
+              <span>🛁 5 Baths</span>
+              <span>◱ 5,800 sqft</span>
+            </div>
+          </div>
+        </article>
+        <article class="ph-prop ph-reveal">
+          <div class="ph-prop-img" style="background-image:url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80')">
+            <button class="ph-fav" aria-label="Favorite">♥</button>
+            <span class="ph-prop-tag">For Sale</span>
+          </div>
+          <div class="ph-prop-body">
+            <div class="ph-prop-top">
+              <h3>Noir Townhouse</h3>
+              <span class="ph-prop-price">$1,850,000</span>
+            </div>
+            <p class="ph-prop-loc">⌖ Brooklyn, New York</p>
+            <div class="ph-prop-meta">
+              <span>🛏 4 Beds</span>
+              <span>🛁 3 Baths</span>
+              <span>◱ 2,400 sqft</span>
+            </div>
+          </div>
+        </article>
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-<a href="#home" id="ph-btt" class="ph-btt" aria-label="Back to top">&#8593;</a>
+  <section class="ph-section ph-section-alt">
+    <div class="ph-container">
+      <div class="ph-head ph-reveal">
+        <span class="ph-eyebrow">Why Property Hub</span>
+        <h2 class="ph-h2">A Standard Above the Rest</h2>
+        <p>Four reasons clients trust us with their most important investments.</p>
+      </div>
+      <div class="ph-why-grid">
+        <div class="ph-why ph-reveal">
+          <div class="ph-why-icon">✓</div>
+          <h3>Verified Listings</h3>
+          <p>Every property is independently inspected, title-checked, and authenticated before listing.</p>
+        </div>
+        <div class="ph-why ph-reveal">
+          <div class="ph-why-icon">★</div>
+          <h3>Expert Agents</h3>
+          <p>Work with seasoned advisors averaging 12+ years in high-end real estate transactions.</p>
+        </div>
+        <div class="ph-why ph-reveal">
+          <div class="ph-why-icon">⛨</div>
+          <h3>Secure Transactions</h3>
+          <p>End-to-end encrypted closings with escrow protection on every deal we facilitate.</p>
+        </div>
+        <div class="ph-why ph-reveal">
+          <div class="ph-why-icon">◈</div>
+          <h3>Premium Locations</h3>
+          <p>Exclusive access to off-market properties in the world's most desirable neighborhoods.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script>
-/* Scroll reveal */
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('ph-in'); io.unobserve(e.target); } });
-}, { threshold: 0.12 });
-document.querySelectorAll('.ph-reveal').forEach((el) => io.observe(el));
+  <section id="about" class="ph-section">
+    <div class="ph-container ph-about">
+      <div class="ph-about-img-wrap ph-reveal">
+        <div class="ph-about-img" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=800&q=80')"></div>
+        <div class="ph-about-badge"><b>15+</b><span>Years of<br>Excellence</span></div>
+      </div>
+      <div class="ph-about-text ph-reveal">
+        <span class="ph-eyebrow">About Property Hub</span>
+        <h2 class="ph-h2">Crafting Homes,<br>Building Legacies.</h2>
+        <p>Since 2017, Property Hub has redefined what it means to be a luxury real estate brand. We pair human expertise with rigorous market intelligence to help clients buy, sell, and invest with confidence.</p>
+        <div class="ph-stats">
+          <div><b data-counter="15">0</b><span>Years Experience</span></div>
+          <div><b data-counter="2500">0</b><span>Properties Sold</span></div>
+          <div><b data-counter="12000">0</b><span>Happy Clients</span></div>
+          <div><b data-counter="48">0</b><span>Industry Awards</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* Counters */
-const counters = document.querySelectorAll('[data-counter]');
-const countObs = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    const el = e.target;
-    const target = Number(el.dataset.counter || '0');
-    const dur = 1600;
-    const start = performance.now();
-    const tick = (now) => {
-      const p = Math.min((now - start) / dur, 1);
-      const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.floor(eased * target).toLocaleString();
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-    countObs.unobserve(el);
-  });
-}, { threshold: 0.5 });
-counters.forEach((c) => countObs.observe(c));
+  <section id="services" class="ph-section ph-section-dark">
+    <div class="ph-container">
+      <div class="ph-head ph-reveal ph-head-dark">
+        <span class="ph-eyebrow">What We Offer</span>
+        <h2 class="ph-h2">End-to-End Real Estate Services</h2>
+        <p>From your first viewing to long-term portfolio growth, we cover every step.</p>
+      </div>
+      <div class="ph-svc-grid">
+        <div class="ph-svc ph-reveal">
+          <div class="ph-svc-icon">🏠</div>
+          <h3>Property Buying</h3>
+          <p>Personalized acquisition with private viewings and negotiation support.</p>
+          <a href="#contact" class="ph-svc-link">Learn more →</a>
+        </div>
+        <div class="ph-svc ph-reveal">
+          <div class="ph-svc-icon">💼</div>
+          <h3>Property Selling</h3>
+          <p>Targeted marketing campaigns that maximize value and time-to-close.</p>
+          <a href="#contact" class="ph-svc-link">Learn more →</a>
+        </div>
+        <div class="ph-svc ph-reveal">
+          <div class="ph-svc-icon">🔑</div>
+          <h3>Property Management</h3>
+          <p>Hands-off ownership with full-service tenant and maintenance care.</p>
+          <a href="#contact" class="ph-svc-link">Learn more →</a>
+        </div>
+        <div class="ph-svc ph-reveal">
+          <div class="ph-svc-icon">💡</div>
+          <h3>Real Estate Consulting</h3>
+          <p>Strategic guidance for owners, developers, and institutional buyers.</p>
+          <a href="#contact" class="ph-svc-link">Learn more →</a>
+        </div>
+        <div class="ph-svc ph-reveal">
+          <div class="ph-svc-icon">📈</div>
+          <h3>Investment Advisory</h3>
+          <p>Data-driven portfolio building across global luxury markets.</p>
+          <a href="#contact" class="ph-svc-link">Learn more →</a>
+        </div>
+        <div class="ph-svc ph-reveal">
+          <div class="ph-svc-icon">🗝</div>
+          <h3>Rental Services</h3>
+          <p>Curated short-term and long-term rentals in prime destinations.</p>
+          <a href="#contact" class="ph-svc-link">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* Sticky nav + active link + back to top */
-const nav = document.getElementById('ph-nav');
-const btt = document.getElementById('ph-btt');
-const onScroll = () => {
-  if (nav) nav.classList.toggle('ph-nav-scrolled', window.scrollY > 30);
-  if (btt) btt.classList.toggle('ph-show', window.scrollY > 600);
-  const sections = document.querySelectorAll('section[id]');
-  const y = window.scrollY + 120;
-  let current = '';
-  sections.forEach((s) => { if (s.offsetTop <= y) current = s.id; });
-  document.querySelectorAll('.ph-link').forEach((a) => {
-    a.classList.toggle('ph-active', a.getAttribute('href') === '#' + current);
-  });
-};
-window.addEventListener('scroll', onScroll, { passive: true });
+  <section class="ph-section">
+    <div class="ph-container ph-invest">
+      <div class="ph-reveal">
+        <span class="ph-eyebrow">Investment Opportunities</span>
+        <h2 class="ph-h2">Smart Capital Meets <span class="ph-grad">Prime Real Estate.</span></h2>
+        <p>Our investment desk has delivered consistent above-market returns by focusing on emerging luxury corridors and supply-constrained markets.</p>
+        <div class="ph-roi-grid">
+          <div><b data-counter="18">0</b><span>% Avg Annual ROI</span></div>
+          <div><b data-counter="3">0</b><span>.2x Portfolio Growth</span></div>
+          <div><b data-counter="92">0</b><span>% Occupancy Rate</span></div>
+        </div>
+        <a href="#contact" class="ph-cta ph-cta-gold">Talk To An Advisor →</a>
+      </div>
+      <div class="ph-chart ph-reveal">
+        <div class="ph-chart-head">
+          <h4>Market Trends</h4>
+          <span class="ph-chart-up">▲ +24.6% YoY</span>
+        </div>
+        <div class="ph-bars">
+          <div class="ph-bar" style="height:40%; animation-delay:0ms"></div>
+          <div class="ph-bar" style="height:55%; animation-delay:80ms"></div>
+          <div class="ph-bar" style="height:48%; animation-delay:160ms"></div>
+          <div class="ph-bar" style="height:70%; animation-delay:240ms"></div>
+          <div class="ph-bar" style="height:65%; animation-delay:320ms"></div>
+          <div class="ph-bar" style="height:82%; animation-delay:400ms"></div>
+          <div class="ph-bar" style="height:78%; animation-delay:480ms"></div>
+          <div class="ph-bar" style="height:92%; animation-delay:560ms"></div>
+          <div class="ph-bar" style="height:88%; animation-delay:640ms"></div>
+          <div class="ph-bar" style="height:96%; animation-delay:720ms"></div>
+        </div>
+        <div class="ph-chart-foot">
+          <span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* Testimonial slider */
-let idx = 0;
-const slides = document.querySelectorAll('.ph-slide');
-const dots = document.querySelectorAll('.ph-dot');
-function go(i) {
-  idx = (i + slides.length) % slides.length;
-  slides.forEach((s, k) => s.classList.toggle('ph-slide-active', k === idx));
-  dots.forEach((d, k) => d.classList.toggle('ph-dot-active', k === idx));
-}
-const auto = setInterval(() => go(idx + 1), 6000);
-document.getElementById('ph-prev').addEventListener('click', () => go(idx - 1));
-document.getElementById('ph-next').addEventListener('click', () => go(idx + 1));
-dots.forEach((d, k) => d.addEventListener('click', () => go(k)));
+  <section id="testimonials" class="ph-section ph-section-alt">
+    <div class="ph-container">
+      <div class="ph-head ph-reveal">
+        <span class="ph-eyebrow">Client Stories</span>
+        <h2 class="ph-h2">Loved by Discerning Buyers</h2>
+        <p>What our clients say after working with the Property Hub team.</p>
+      </div>
+      <div class="ph-slider ph-reveal">
+        <div class="ph-slider-track">
+          <div class="ph-slide ph-slide-active">
+            <div class="ph-stars">★★★★★</div>
+            <p class="ph-quote">"Property Hub made acquiring our family estate effortless. Their agents understood exactly what we wanted — discreet, professional, and impeccable taste."</p>
+            <div class="ph-author">
+              <div class="ph-avatar">SB</div>
+              <div><b>Sophia Bennett</b><span>CEO, Bennett Capital</span></div>
+            </div>
+          </div>
+          <div class="ph-slide">
+            <div class="ph-stars">★★★★★</div>
+            <p class="ph-quote">"I've purchased three investment properties through Property Hub. Their market insights and ROI projections have been spot on every single time."</p>
+            <div class="ph-author">
+              <div class="ph-avatar">MW</div>
+              <div><b>Marcus Wright</b><span>Investor</span></div>
+            </div>
+          </div>
+          <div class="ph-slide">
+            <div class="ph-stars">★★★★★</div>
+            <p class="ph-quote">"From the first viewing to closing day, every detail was handled with elegance. They redefined what luxury real estate service means to me."</p>
+            <div class="ph-author">
+              <div class="ph-avatar">ER</div>
+              <div><b>Elena Rodriguez</b><span>Architect</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="ph-slider-controls">
+          <button id="ph-prev" aria-label="Previous">←</button>
+          <div class="ph-dots">
+            <button class="ph-dot ph-dot-active" aria-label="Slide 1"></button>
+            <button class="ph-dot" aria-label="Slide 2"></button>
+            <button class="ph-dot" aria-label="Slide 3"></button>
+          </div>
+          <button id="ph-next" aria-label="Next">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* Mobile menu */
-function toggleMenu() { document.getElementById('ph-mobile').classList.toggle('ph-open'); }
-function closeMenu() { document.getElementById('ph-mobile').classList.remove('ph-open'); }
+  <section class="ph-section">
+    <div class="ph-container">
+      <div class="ph-head ph-reveal">
+        <span class="ph-eyebrow">Meet The Team</span>
+        <h2 class="ph-h2">Our Top Advisors</h2>
+        <p>The people behind every successful Property Hub transaction.</p>
+      </div>
+      <div class="ph-team-grid">
+        <div class="ph-team ph-reveal">
+          <div class="ph-team-photo">
+            <span>JP</span>
+            <div class="ph-team-overlay">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" aria-label="X">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h4>Jonathan Pierce</h4>
+          <p>Senior Luxury Advisor</p>
+        </div>
+        <div class="ph-team ph-reveal">
+          <div class="ph-team-photo">
+            <span>AO</span>
+            <div class="ph-team-overlay">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" aria-label="X">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h4>Amara Okafor</h4>
+          <p>Director of Acquisitions</p>
+        </div>
+        <div class="ph-team ph-reveal">
+          <div class="ph-team-photo">
+            <span>DK</span>
+            <div class="ph-team-overlay">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" aria-label="X">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h4>Daniel Kim</h4>
+          <p>Investment Specialist</p>
+        </div>
+        <div class="ph-team ph-reveal">
+          <div class="ph-team-photo">
+            <span>IM</span>
+            <div class="ph-team-overlay">
+              <a href="#" aria-label="LinkedIn">in</a>
+              <a href="#" aria-label="Instagram">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              </a>
+              <a href="#" aria-label="X">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+            </div>
+          </div>
+          <h4>Isabella Moretti</h4>
+          <p>International Sales Lead</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-/* FAQ accordion */
-function toggleFaq(i) {
-  document.querySelectorAll('.ph-faq-item').forEach((el, k) => {
-    if (k === i) el.classList.toggle('ph-faq-open');
-    else el.classList.remove('ph-faq-open');
-  });
-}
-</script>
+  <section class="ph-section ph-section-alt">
+    <div class="ph-container ph-faq-wrap">
+      <div class="ph-head ph-reveal">
+        <span class="ph-eyebrow">FAQ</span>
+        <h2 class="ph-h2">Questions, Answered.</h2>
+        <p>Everything you need to know before working with us.</p>
+      </div>
+      <div class="ph-faq">
+        <div class="ph-faq-item ph-reveal">
+          <button class="ph-faq-q" onclick="toggleFaq(this)"><span>How do I buy a property through Property Hub?</span><i>+</i></button>
+          <div class="ph-faq-a"><p>Schedule a complimentary consultation with one of our advisors. We'll curate a shortlist based on your goals, arrange private viewings, and guide you through negotiation, financing, and closing.</p></div>
+        </div>
+        <div class="ph-faq-item ph-reveal">
+          <button class="ph-faq-q" onclick="toggleFaq(this)"><span>Do you offer financing assistance?</span><i>+</i></button>
+          <div class="ph-faq-a"><p>Yes. We partner with leading private banks and mortgage specialists to secure preferential rates and structures tailored to high-value transactions.</p></div>
+        </div>
+        <div class="ph-faq-item ph-reveal">
+          <button class="ph-faq-q" onclick="toggleFaq(this)"><span>How are properties verified?</span><i>+</i></button>
+          <div class="ph-faq-a"><p>Every listing undergoes a multi-step verification including title checks, on-site inspection, valuation review, and seller authentication before being published.</p></div>
+        </div>
+        <div class="ph-faq-item ph-reveal">
+          <button class="ph-faq-q" onclick="toggleFaq(this)"><span>What locations do you cover?</span><i>+</i></button>
+          <div class="ph-faq-a"><p>We operate in 25+ prime markets across North America, Europe, and the Middle East, with a focused network in metropolitan and resort destinations.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ph-cta-section">
+    <div class="ph-cta-bg"></div>
+    <div class="ph-container ph-cta-inner ph-reveal">
+      <h2 class="ph-h2">Ready To Find Your <span class="ph-grad">Dream Property?</span></h2>
+      <p>Join thousands of clients who've discovered their perfect home with Property Hub.</p>
+      <div class="ph-hero-ctas">
+        <a href="#properties" class="ph-cta ph-cta-gold">Browse Properties</a>
+        <a href="#contact" class="ph-cta ph-cta-ghost-light">Contact Agent</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="ph-section">
+    <div class="ph-container ph-contact">
+      <div class="ph-reveal">
+        <span class="ph-eyebrow">Get In Touch</span>
+        <h2 class="ph-h2">Let's Find Your<br>Next Home Together.</h2>
+        <p>Our advisors respond within 2 hours during business days.</p>
+        <ul class="ph-contact-list">
+          <li><span>⌖</span><div><b>Address</b>432 Park Avenue, New York, NY 10022</div></li>
+          <li><span>☏</span><div><b>Phone</b>+1 (212) 555-0142</div></li>
+          <li><span>✉</span><div><b>Email</b>hello@propertyhub.com</div></li>
+          <li><span>◷</span><div><b>Hours</b>Mon–Sat, 9:00 AM – 7:00 PM</div></li>
+        </ul>
+        <a href="mailto:hello@propertyhub.com" class="ph-cta ph-cta-gold" style="margin-top:28px">Send us an email let's find your next home together</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ph-footer">
+    <div class="ph-container ph-footer-grid">
+      <div>
+        <a href="#home" class="ph-logo ph-logo-light">
+          <span class="ph-logo-mark">PH</span>
+          <span>PROPERTY <b>HUB</b></span>
+        </a>
+        <p class="ph-foot-tag">Luxury real estate, reimagined for the discerning buyer.</p>
+        <div class="ph-socials">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <a href="#home">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h5>Services</h5>
+        <a href="#services">Buying</a>
+        <a href="#services">Selling</a>
+        <a href="#services">Management</a>
+        <a href="#services">Investment</a>
+      </div>
+    </div>
+    <div class="ph-foot-bottom">
+      <div class="ph-container">
+        <span>© <script>document.write(new Date().getFullYear())</script> Property Hub. All rights reserved.</span>
+        <span>Privacy · Terms · Cookies</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#home" id="ph-btt" class="ph-btt" aria-label="Back to top">↑</a>
+
+  <script>
+    (function() {
+      // Scroll reveal
+      const io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('ph-in');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.ph-reveal').forEach(function(el) { io.observe(el); });
+
+      // Counters
+      document.querySelectorAll('[data-counter]').forEach(function(el) {
+        const target = Number(el.dataset.counter || '0');
+        const dur = 1600;
+        let started = false;
+        const obs = new IntersectionObserver(function(entries) {
+          entries.forEach(function(e) {
+            if (!e.isIntersecting || started) return;
+            started = true;
+            const start = performance.now();
+            function tick(now) {
+              const p = Math.min((now - start) / dur, 1);
+              const eased = 1 - Math.pow(1 - p, 3);
+              el.textContent = Math.floor(eased * target).toLocaleString();
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+            obs.unobserve(el);
+          });
+        }, { threshold: 0.5 });
+        obs.observe(el);
+      });
+
+      // Sticky nav + active link + back to top
+      const nav = document.getElementById('ph-nav');
+      const btt = document.getElementById('ph-btt');
+      window.addEventListener('scroll', function() {
+        if (nav) nav.classList.toggle('ph-nav-scrolled', window.scrollY > 30);
+        if (btt) btt.classList.toggle('ph-show', window.scrollY > 600);
+        const sections = document.querySelectorAll('section[id]');
+        const y = window.scrollY + 120;
+        let current = '';
+        sections.forEach(function(s) { if (s.offsetTop <= y) current = s.id; });
+        document.querySelectorAll('.ph-link').forEach(function(a) {
+          a.classList.toggle('ph-active', a.getAttribute('href') === '#' + current);
+        });
+      }, { passive: true });
+
+      // Testimonial slider
+      let idx = 0;
+      const slides = document.querySelectorAll('.ph-slide');
+      const dots = document.querySelectorAll('.ph-dot');
+      function go(i) {
+        idx = (i + slides.length) % slides.length;
+        slides.forEach(function(s, k) { s.classList.toggle('ph-slide-active', k === idx); });
+        dots.forEach(function(d, k) { d.classList.toggle('ph-dot-active', k === idx); });
+      }
+      const auto = setInterval(function() { go(idx + 1); }, 6000);
+      document.getElementById('ph-prev').addEventListener('click', function() { go(idx - 1); });
+      document.getElementById('ph-next').addEventListener('click', function() { go(idx + 1); });
+      dots.forEach(function(d, k) { d.addEventListener('click', function() { go(k); }); });
+    })();
+
+    function toggleMenu() {
+      document.getElementById('ph-mobile').classList.toggle('ph-open');
+    }
+    function closeMenu() {
+      document.getElementById('ph-mobile').classList.remove('ph-open');
+    }
+    function toggleFaq(btn) {
+      const item = btn.closest('.ph-faq-item');
+      const isOpen = item.classList.contains('ph-faq-open');
+      document.querySelectorAll('.ph-faq-item').forEach(function(el) { el.classList.remove('ph-faq-open'); });
+      if (!isOpen) item.classList.add('ph-faq-open');
+    }
+  </script>
 </body>
 </html>
